@@ -20,11 +20,23 @@
   let onMsgSelected = () => {};
 
   // ---- Chat title detection (multi-strategy) ----
+
+  function looksLikeParticipantList(text) {
+    if (!text) return false;
+    const parts = text.split(",");
+    if (parts.length < 3) return false;
+    const allShort = parts.every((p) => p.trim().length <= 25);
+    return allShort;
+  }
+
   function getActiveChatTitle() {
     const strategies = [
+      // WhatsApp Web data-testid for the conversation/group title
       () => {
-        const el = document.querySelector("#main header span[title]");
-        return el?.getAttribute("title")?.trim() || null;
+        const el = document.querySelector(
+          '#main header [data-testid="conversation-title"]'
+        );
+        return el?.textContent?.trim() || el?.getAttribute("title")?.trim() || null;
       },
       () => {
         const el = document.querySelector(
@@ -32,12 +44,20 @@
         );
         return el?.textContent?.trim() || null;
       },
+      // span[title] in main header, but skip participant lists
+      () => {
+        const el = document.querySelector("#main header span[title]");
+        const t = el?.getAttribute("title")?.trim();
+        if (t && !looksLikeParticipantList(t)) return t;
+        return null;
+      },
       () => {
         for (const el of document.querySelectorAll(
           '#main header span[dir="auto"]'
         )) {
           const t = (el.textContent || "").trim();
-          if (t && t.length >= 2 && t.length <= 60) return t;
+          if (t && t.length >= 2 && t.length <= 60 && !looksLikeParticipantList(t))
+            return t;
         }
         return null;
       },
@@ -46,7 +66,7 @@
         for (let i = 1; i < headers.length; i++) {
           const el = headers[i].querySelector("span[title]");
           const t = el?.getAttribute("title")?.trim();
-          if (t && t.length >= 2) return t;
+          if (t && t.length >= 2 && !looksLikeParticipantList(t)) return t;
         }
         return null;
       },
@@ -55,7 +75,8 @@
         for (let i = 1; i < headers.length; i++) {
           for (const el of headers[i].querySelectorAll('span[dir="auto"]')) {
             const t = (el.textContent || "").trim();
-            if (t && t.length >= 2 && t.length <= 60) return t;
+            if (t && t.length >= 2 && t.length <= 60 && !looksLikeParticipantList(t))
+              return t;
           }
         }
         return null;
