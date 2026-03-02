@@ -118,7 +118,7 @@
       ? fullText.length > 100
         ? fullText.slice(0, 100) + "…"
         : fullText
-      : "(media / allegato)";
+      : "(media / attachment)";
 
     return { msgId, preview };
   }
@@ -171,14 +171,14 @@
     tomorrow.setDate(tomorrow.getDate() + 1);
     const isTomorrow = d.toDateString() === tomorrow.toDateString();
     const time = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    if (isToday) return `oggi ${time}`;
-    if (isTomorrow) return `domani ${time}`;
+    if (isToday) return `today at ${time}`;
+    if (isTomorrow) return `tomorrow at ${time}`;
     return d.toLocaleDateString([], { day: "numeric", month: "short" }) + ` ${time}`;
   }
 
   // ---- Save follow-up ----
   async function saveFollowUp({ dueAt, note }) {
-    const title = getActiveChatTitle() || "Chat sconosciuta";
+    const title = getActiveChatTitle() || "Unknown chat";
     const chatKey = getChatKey();
 
     const id = `${Date.now()}-${Math.random().toString(16).slice(2)}`;
@@ -246,9 +246,9 @@
         </div>
 
         <div class="war-row war-buttons">
-          <button class="war-btn war-btn-primary" id="war5m">5 min</button>
-          <button class="war-btn war-btn-secondary" id="war1h">1 ora</button>
-          <button class="war-btn war-btn-accent" id="war9am">Domani 9:00</button>
+          <button class="war-btn war-btn-primary" id="war5m">5 minutes</button>
+          <button class="war-btn war-btn-secondary" id="war1h">1 hour</button>
+          <button class="war-btn war-btn-accent" id="war9am">Tomorrow 9:00</button>
         </div>
 
         <div class="war-row">

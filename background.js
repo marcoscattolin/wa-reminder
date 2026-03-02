@@ -58,7 +58,7 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
     type: "basic",
     iconUrl: "icons/icon128.png",
     title: "WhatsApp Reminder",
-    message: `È ora di ricontattare: ${item.title}${item.note ? " — " + item.note : ""}`,
+    message: `It's time to follow up: ${item.title}${item.note ? " — " + item.note : ""}`,
   });
 
   item.status = "due";

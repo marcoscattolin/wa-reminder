@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "WhatsApp Reminder",
   "version": "0.2.0",
-  "description": "Reminder e promemoria leggeri su WhatsApp Web.",
+  "description": "Lightweight reminders for WhatsApp Web.",
   "permissions": ["storage", "alarms", "notifications"],
   "host_permissions": ["https://web.whatsapp.com/*"],
   "background": {

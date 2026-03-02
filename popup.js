@@ -33,7 +33,7 @@ async function load() {
   list.innerHTML = "";
 
   if (!filtered.length) {
-    list.innerHTML = `<div class="empty">Nessun reminder${currentFilter === "active" ? " da fare" : ""}.</div>`;
+    list.innerHTML = `<div class="empty">No reminders${currentFilter === "active" ? " to do" : ""}.</div>`;
     return;
   }
 
@@ -51,12 +51,12 @@ async function load() {
         <span class="badge ${badgeClass(f.status)}">${escapeHtml(f.status || "open")}</span>
       </div>
       ${hasMsg ? `<div class="msg-preview">📌 "${escapeHtml(f.msgPreview || "")}"</div>` : ""}
-      <div class="meta">Scadenza: ${fmtTime(f.dueAt)}${isDue ? " ⚠️" : ""}</div>
+      <div class="meta">Due: ${fmtTime(f.dueAt)}${isDue ? " ⚠️" : ""}</div>
       ${f.note ? `<div class="note">📝 ${escapeHtml(f.note)}</div>` : ""}
       <div class="actions">
-        ${!isDone ? `<button class="btn-done" data-action="done" data-id="${f.id}">✓ Fatto</button>` : ""}
-        ${hasMsg ? `<button class="btn-goto" data-action="goto" data-msgid="${escapeHtml(f.msgId)}">↗ Vai al messaggio</button>` : ""}
-        <button class="btn-delete" data-action="delete" data-id="${f.id}">✕ Elimina</button>
+        ${!isDone ? `<button class="btn-done" data-action="done" data-id="${f.id}">✓ Done</button>` : ""}
+        ${hasMsg ? `<button class="btn-goto" data-action="goto" data-msgid="${escapeHtml(f.msgId)}">↗ Go to message</button>` : ""}
+        <button class="btn-delete" data-action="delete" data-id="${f.id}">✕ Delete</button>
       </div>
     `;
 
