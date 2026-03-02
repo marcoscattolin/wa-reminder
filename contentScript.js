@@ -215,7 +215,7 @@
     if (msg?.type === "GOTO_MESSAGE") {
       const found = scrollToMessage(msg.payload?.msgId);
       if (!found) {
-        showToast("Messaggio non visibile. Scorri nella chat per caricarlo.");
+        showToast("Message not visible. Scroll in the chat to load it.");
       }
       sendResponse({ ok: true, found });
       return false;
@@ -228,7 +228,7 @@
     root.id = APP_ID;
 
     root.innerHTML = `
-      <button class="war-toggle" id="warToggle" title="Mostra/Nascondi">▼</button>
+      <button class="war-toggle" id="warToggle" title="Show/Hide">▼</button>
       <div class="war-card" id="warCard">
         <div class="war-title">WhatsApp Reminder</div>
 
@@ -239,10 +239,10 @@
 
         <div class="war-selected-msg" id="warSelectedMsg" style="display:none">
           <div class="war-selected-msg-body">
-            <div class="war-selected-msg-label">📌 Messaggio</div>
+            <div class="war-selected-msg-label">📌 Message</div>
             <div class="war-selected-msg-text" id="warMsgPreview"></div>
           </div>
-          <button class="war-selected-msg-clear" id="warClearMsg" title="Rimuovi selezione">✕</button>
+          <button class="war-selected-msg-clear" id="warClearMsg" title="Remove selection">✕</button>
         </div>
 
         <div class="war-row war-buttons">
@@ -252,11 +252,11 @@
         </div>
 
         <div class="war-row">
-          <textarea class="war-note" id="warNote" placeholder="Nota opzionale"></textarea>
+          <textarea class="war-note" id="warNote" placeholder="Optional note"></textarea>
         </div>
 
         <div class="war-row war-mini">
-          <span id="warStatus">Pronto</span>
+          <span id="warStatus">Ready</span>
         </div>
       </div>
     `;
@@ -278,14 +278,14 @@
       collapsed = !collapsed;
       card.style.display = collapsed ? "none" : "";
       toggleBtn.textContent = collapsed ? "▲" : "▼";
-      toggleBtn.title = collapsed ? "Mostra Reminder" : "Nascondi Reminder";
+      toggleBtn.title = collapsed ? "Show Reminder" : "Hide Reminder";
     });
 
     // Clear selected message
     clearMsgBtn.addEventListener("click", () => {
       selectedMsg = null;
       selectedMsgEl.style.display = "none";
-      statusEl.textContent = "Pronto";
+      statusEl.textContent = "Ready";
     });
 
     // Called when user clicks ⏰ on a message
@@ -298,16 +298,16 @@
         card.style.display = "";
         toggleBtn.textContent = "▼";
       }
-      statusEl.textContent = "Messaggio selezionato — scegli durata";
+      statusEl.textContent = "Message selected — choose duration";
     };
 
     async function doFollowUp(dueAt) {
       if (!getActiveChatTitle()) {
-        statusEl.textContent = "Apri prima una chat";
+        statusEl.textContent = "Open a chat first";
         return;
       }
       try {
-        statusEl.textContent = "Salvo…";
+        statusEl.textContent = "Saving…";
         const item = await saveFollowUp({ dueAt, note: noteEl.value });
         const msgHint = item.msgId ? " 📌" : "";
         statusEl.textContent = `✓ ${item.title} — ${fmtDue(dueAt)}${msgHint}`;
@@ -316,7 +316,7 @@
         selectedMsgEl.style.display = "none";
       } catch (e) {
         console.error(e);
-        statusEl.textContent = "Errore nel salvataggio";
+        statusEl.textContent = "Error saving";
       }
     }
 
@@ -328,7 +328,7 @@
     let lastDebugLog = 0;
     setInterval(() => {
       const t = getActiveChatTitle();
-      chatEl.textContent = t || "— (apri una chat)";
+      chatEl.textContent = t || "— (open a chat)";
       if (!t && Date.now() - lastDebugLog > 10000) {
         lastDebugLog = Date.now();
         console.debug(
@@ -347,7 +347,7 @@
     const btn = document.createElement("button");
     btn.className = "war-msg-btn";
     btn.innerHTML = "⏰";
-    btn.title = "Aggiungi reminder per questo messaggio";
+    btn.title = "Add reminder for this message";
     btn.style.display = "none";
     document.body.appendChild(btn);
 
@@ -378,7 +378,7 @@
       if (!currentRow) return;
       const data = getMessageData(currentRow);
       if (!data) {
-        showToast("Non riesco a leggere questo messaggio.");
+        showToast("I can't read this message.");
         return;
       }
       onMsgSelected(data);
