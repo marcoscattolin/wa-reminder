@@ -1,0 +1,225 @@
+/* ---- Main container ---- */
+#war-whatsapp-reminder {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 999999;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+/* ---- Toggle button ---- */
+.war-toggle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(20, 20, 20, 0.92);
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.war-toggle:hover { filter: brightness(1.15); }
+
+/* ---- Card ---- */
+.war-card {
+  width: 320px;
+  background: rgba(20, 20, 20, 0.92);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+}
+
+.war-title {
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.war-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.war-label {
+  opacity: 0.75;
+  font-size: 12px;
+  width: 44px;
+}
+
+.war-chat {
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+/* ---- Selected message indicator ---- */
+.war-selected-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px;
+  background: rgba(0, 168, 132, 0.15);
+  border-left: 3px solid #00a884;
+  border-radius: 6px;
+}
+
+.war-selected-msg-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.war-selected-msg-label {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.8;
+  margin-bottom: 2px;
+}
+
+.war-selected-msg-text {
+  font-size: 12px;
+  opacity: 0.9;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.war-selected-msg-clear {
+  background: transparent;
+  border: 0;
+  color: white;
+  opacity: 0.6;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0 2px;
+  flex-shrink: 0;
+}
+.war-selected-msg-clear:hover { opacity: 1; }
+
+/* ---- Buttons ---- */
+.war-buttons {
+  gap: 8px;
+}
+
+.war-btn {
+  flex: 1;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 13px;
+  transition: filter 0.15s;
+}
+.war-btn:hover { filter: brightness(1.12); }
+
+.war-btn-primary {
+  background: #00a884;
+  color: white;
+}
+
+.war-btn-secondary {
+  background: #0088cc;
+  color: white;
+}
+
+.war-btn-accent {
+  background: #e67e22;
+  color: white;
+}
+
+/* ---- Note textarea ---- */
+.war-note {
+  width: 100%;
+  min-height: 54px;
+  resize: vertical;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 8px;
+  background: rgba(255,255,255,0.06);
+  color: white;
+  outline: none;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.war-mini {
+  justify-content: space-between;
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+/* ---- Floating message hover button ---- */
+.war-msg-btn {
+  position: fixed;
+  z-index: 999998;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 168, 132, 0.4);
+  background: rgba(0, 168, 132, 0.9);
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  transition: transform 0.12s, box-shadow 0.12s;
+  padding: 0;
+  line-height: 1;
+}
+.war-msg-btn:hover {
+  transform: scale(1.15);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+}
+
+/* ---- Message highlight (scroll-to target) ---- */
+.war-highlight {
+  animation: war-flash 2.5s ease-out forwards;
+  border-radius: 6px;
+}
+
+@keyframes war-flash {
+  0%   { background: rgba(0, 168, 132, 0.3); }
+  100% { background: transparent; }
+}
+
+/* ---- Toast notification ---- */
+.war-toast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  z-index: 9999999;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.war-toast-show {
+  opacity: 1;
+}
